@@ -1,18 +1,18 @@
-name: CI
+name: SonarQube Scan
 
 on:
   push:
-    branches: [ main ]
+    branches: [ "main" ]
   pull_request:
 
 jobs:
   sonar:
-    runs-on: self-hosted
+    runs-on: [self-hosted, Linux, X64]
 
     steps:
       - uses: actions/checkout@v4
-      
-      - name: Run SonarQube Scanner
+
+      - name: Run SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v6
         env:
-          SONAR_TOKEN: ${{ env.SONAR_TOKEN }}   # This comes from your machine
+          SONAR_TOKEN: ${{ env.SONAR_TOKEN }}
